@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Valentine ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', cursive;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 12px 22px;
+      margin: 8px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #eee;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Hey Love 💖</h1>
+
+    <p id="question">
+      Ready for a few cute questions? 😌
+    </p>
+
+    <div id="buttons">
+      <button class="yes" onclick="nextQuestion()">Yes 💕</button>
+    </div>
+
+    <div id="error" class="error">
+      ❌ No is not an acceptable answer 😤
+    </div>
+  </div>
+
+  <script>
+    let step = 0;
+
+    const questions = [
+      "Do you know you are my favorite person in the whole world? 🌍❤️",
+      "Do you promise to keep making me smile like you always do? 😊",
+      "Will you be my Valentine? 💘"
+    ];
+
+    function nextQuestion() {
+      document.getElementById("error").style.display = "none";
+
+      if (step < questions.length) {
+        document.getElementById("question").innerText = questions[step];
+        document.getElementById("buttons").innerHTML = `
+          <button class="yes" onclick="nextQuestion()">Yes 💕</button>
+          <button class="no" onclick="showError()">No 🙈</button>
+        `;
+        step++;
+      } else {
+        document.getElementById("question").innerHTML =
+          "YAYYY!! 🥰❤️<br>You just made me the happiest person ever 💖";
+        document.getElementById("buttons").innerHTML =
+          "<button class='yes'>Forever Yours 💍</button>";
+      }
+    }
+
+    function showError() {
+      document.getElementById("error").style.display = "block";
+    }
+  </script>
+</body>
+</html>
